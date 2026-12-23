@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full" data-theme="ocean">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dashboard MyMap Paket 1 & 2 + 360 Studio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Pannellum Viewer CSS & JS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        /* ==========================================
+           5 MULTI-THEME LIQUID GLASS VARIABLES
+           ========================================== */
+        :root, :root[data-theme="ocean"] {
+            --bg-main: radial-gradient(at 20% 10%, #1e3a5f, #060913 65%);
+            --orb-1: rgba(56, 189, 248, 0.20);
+            --orb-2: rgba(99, 102, 241, 0.18);
+            --sidebar-glass: linear-gradient(165deg, rgba(59, 130, 246, 0.35), rgba(30, 58, 138, 0.48) 40%, rgba(15, 23, 42, 0.85));
+            --rail-bg: #f8fafc;
+            --rail-btn: #e2e8f0;
+            --pill-bg: #f8fafc;
+            --pill-ink: #0f172a;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --panel-bg: rgba(15, 23, 42, 0.55);
+            --panel-border: rgba(255, 255, 255, 0.14);
+        }
+        :root[data-theme="light"] {
+            --bg-main: radial-gradient(at 20% 0%, #e0f2fe, #cbd5e1 75%);
+            --orb-1: rgba(56, 189, 248, 0.25);
+            --orb-2: rgba(147, 197, 253, 0.35);
+            --sidebar-glass: linear-gradient(165deg, #3b82f6, #4f79b8 45%, #64748b);
+            --rail-bg: #ffffff;
+            --rail-btn: #f1f5f9;
+            --pill-bg: #ffffff;
+            --pill-ink: #0f172a;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent: #0284c7;
+            --panel-bg: rgba(255, 255, 255, 0.72);
+            --panel-border: rgba(15, 23, 42, 0.12);
+        }
+        :root[data-theme="amoled"] {
+            --bg-main: #000000;
+            --orb-1: rgba(56, 189, 248, 0.08);
+            --orb-2: rgba(16, 185, 129, 0.06);
+            --sidebar-glass: linear-gradient(165deg, #111111, #080808 60%, #000000);
+            --rail-bg: #18181b;
+            --rail-btn: #27272a;
+            --pill-bg: #18181b;
+            --pill-ink: #38bdf8;
+            --text-main: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #38bdf8;
+            --panel-bg: rgba(12, 12, 14, 0.85);
+            --panel-border: rgba(255, 255, 255, 0.12);
+        }
+        :root[data-theme="emerald"] {
+            --bg-main: radial-gradient(at 15% 15%, #064e3b, #02120e 70%);
+            --orb-1: rgba(16, 185, 129, 0.22);
+            --orb-2: rgba(20, 184, 166, 0.16);
+            --sidebar-glass: linear-gradient(165deg, rgba(16, 185, 129, 0.35), rgba(6, 78, 59, 0.58) 45%, rgba(2, 24, 19, 0.88));
+            --rail-bg: #ecfdf5;
+            --rail-btn: #d1fae5;
+            --pill-bg: #ecfdf5;
+            --pill-ink: #064e3b;
+            --text-main: #ecfdf5;
+            --text-muted: #6ee7b7;
+            --accent: #34d399;
+            --panel-bg: rgba(6, 44, 34, 0.58);
+            --panel-border: rgba(110, 231, 183, 0.18);
+        }
+        :root[data-theme="sunset"] {
+            --bg-main: radial-gradient(at 25% 10%, #4c1d3d, #120816 70%);
+            --orb-1: rgba(251, 146, 60, 0.22);
+            --orb-2: rgba(244, 63, 94, 0.18);
+            --sidebar-glass: linear-gradient(165deg, rgba(249, 115, 22, 0.36), rgba(136, 19, 55, 0.55) 45%, rgba(24, 10, 28, 0.88));
+            --rail-bg: #fff7ed;
+            --rail-btn: #ffedd5;
+            --pill-bg: #fff7ed;
+            --pill-ink: #431407;
+            --text-main: #fff7ed;
+            --text-muted: #fdba74;
+            --accent: #fb923c;
+            --panel-bg: rgba(36, 14, 34, 0.58);
+            --panel-border: rgba(253, 186, 116, 0.20);
+        }
+
+        * { box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body {
+            background: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: env(safe-area-inset-top, 10px) env(safe-area-inset-right, 10px) env(safe-area-inset-bottom, 10px) env(safe-area-inset-left, 10px);
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            display: flex;
+            gap: 12px;
+        }
+
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+        }
+
+        /* ==========================================
+           SIDEBAR KACA OPLAH (AUTO-HIDE & CURVED PILL)
+           ========================================== */
+        #oplahSidebar {
+            width: 260px;
+            height: 100%;
+            flex: none;
+            position: relative;
+            border-radius: 26px;
+            background: var(--sidebar-glass);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            overflow: hidden;
+            z-index: 40;
+            color: #fff;
+            transition: width .42s cubic-bezier(.3,1.2,.4,1), transform .35s ease;
+        }
+        #oplahSidebar .col {
+            position: absolute;
+            inset: 0 58px 0 0;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            transition: right .42s ease;
+        }
+        #oplahSidebar .rail {
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            right: 6px;
+            width: 48px;
+            background: var(--rail-bg);
+            border-radius: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding-top: 12px;
+            transition: transform .4s ease;
+            box-shadow: -2px 0 12px rgba(0,0,0,0.12);
+        }
+        #oplahSidebar .rail button {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            border: 0;
+            background: var(--rail-btn);
+            color: var(--pill-ink);
+            font-size: 14px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: transform .2s, background .2s;
+        }
+        #oplahSidebar .rail button:hover { transform: scale(1.1); }
+        #oplahSidebar .head {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 6px;
+            white-space: nowrap;
+        }
+        #oplahSidebar .logo {
+            width: 42px;
+            height: 42px;
+            flex: none;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        #oplahSidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+        }
+        #oplahSidebar nav button.nav-item {
+            height: 40px;
+            border: 0;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 12px;
+            text-align: left;
+            white-space: nowrap;
+            position: relative;
+            z-index: 1;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform .2s, color .25s, background .25s;
+        }
+        #oplahSidebar nav button.nav-item i { width: 18px; text-align: center; flex: none; }
+        #oplahSidebar nav button.nav-item.on {
+            color: var(--pill-ink);
+            background: none;
+            font-weight: 700;
+        }
+        /* Curved Active Pill */
+        #activePill {
+            position: absolute;
+            left: 0;
+            right: -12px;
+            height: 40px;
+            background: var(--pill-bg);
+            border-radius: 16px 0 0 16px;
+            transition: transform .42s cubic-bezier(.3,1.25,.4,1), border-radius .35s, right .35s;
+            pointer-events: none;
+            z-index: 0;
+        }
+        #activePill:before, #activePill:after {
+            content: "";
+            position: absolute;
+            right: 0;
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle at 0 0, transparent 13.5px, var(--pill-bg) 14px);
+        }
+        #activePill:before { bottom: 100%; }
+        #activePill:after { top: 100%; transform: scaleY(-1); }
+
+        /* Mini / Auto-Hide Mode (Desktop) */
+        #oplahSidebar.mini { width: 68px; }
+        #oplahSidebar.mini .col { right: 0; padding-inline: 12px; align-items: center; }
+        #oplahSidebar.mini .rail { transform: translateX(70px); }
+        #oplahSidebar.mini .txt, #oplahSidebar.mini #sub360Menu { display: none !important; }
+        #oplahSidebar.mini nav button.nav-item {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            padding: 0;
+            justify-content: center;
+        }
+        #oplahSidebar.mini #activePill {
+            right: 0;
+            left: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            margin: 0 auto;
+        }
+        #oplahSidebar.mini #activePill:before, #oplahSidebar.mini #activePill:after { display: none; }
+        #oplahSidebar.mini nav button.nav-item:hover { transform: scale(1.16); }
+
+        /* Mobile Drawer Behavior */
+        @media (max-width: 768px) {
+            body { padding: 6px; gap: 0; }
+            #oplahSidebar {
+                position: fixed;
+                top: 8px;
+                bottom: 8px;
+                left: 8px;
+                width: 268px !important;
+                transform: translateX(-115%);
+            }
+            #oplahSidebar.mobile-open { transform: translateX(0); }
+            #oplahSidebar.mini .col { right: 58px; align-items: stretch; }
+            #oplahSidebar.mini .rail { transform: translateX(0); }
+            #oplahSidebar.mini .txt { display: block !important; }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .pnm-controls-container { display: none !important; }
+        #keyPlanMap { width: 100% !important; height: 100% !important; z-index: 10; }
+        .radar-cone {
+            width: 0; height: 0;
+            border-left: 16px solid transparent; border-right: 16px solid transparent;
+            border-bottom: 28px solid rgba(56, 189, 248, 0.5);
+            position: absolute; top: -16px; left: -9px;
+            transform-origin: 50% 100%; pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Background Orbs -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl" style="background: var(--orb-1)"></div>
+        <div class="absolute -bottom-24 right-0 w-96 h-96 rounded-full blur-3xl" style="background: var(--orb-2)"></div>
+    </div>
+
+    <!-- Mobile Backdrop -->
+    <div id="mobileBackdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-30 md:hidden"></div>
+
+    <!-- ==========================================
+         SIDEBAR KACA OPLAH
+         ========================================== -->
+    <aside id="oplahSidebar">
+        <div class="col no-scrollbar">
+            <div class="head">
+                <button class="logo" id="pinBtn" title="Kunci / Lepas Sidebar">M1</button>
+                <div class="txt overflow-hidden">
+                    <div class="font-bold text-sm leading-tight truncate">MY MAP P1 & P2</div>
+                    <small id="pinStatus" class="text-[10px] opacity-80 block truncate">Auto-hide aktif</small>
+                </div>
+            </div>
+
+            <nav id="mainNav">
+                <span id="activePill"></span>
+                <!-- Buttons rendered by JS -->
+            </nav>
+
+            <!-- Sub-menu 360° inside Sidebar -->
+            <div id="sub360Menu" class="hidden mt-1 pl-2 flex flex-col gap-1 border-l-2 border-white/25 ml-4">
+                <span class="text-[10px] uppercase tracking-wider font-semibold text-amber-300 px-2 py-0.5">Opsi 360°</span>
+                <div id="sub360List" class="flex flex-col gap-1"></div>
+            </div>
+        </div>
+
+        <!-- White/Themed Right Rail -->
+        <div class="rail">
+            <button id="themeToggleBtn" title="Ganti Tema (5 Pilihan)">◐</button>
+            <button id="reloadBtn" title="Muat Ulang">↻</button>
+            <button id="collapseBtn" title="Ciutkan Sidebar">‹</button>
+        </div>
+    </aside>
+
+    <!-- ==========================================
+         MAIN CONTENT AREA
+         ========================================== -->
+    <div class="flex-1 flex flex-col min-w-0 h-full gap-2 relative z-10">
+
+        <!-- Compact Glass Header -->
+        <header class="glass-panel rounded-2xl px-3 py-2 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+                <button onclick="toggleMobileSidebar(true)" class="md:hidden w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center border border-white/15 shrink-0">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="relative flex h-2.5 w-2.5 shrink-0">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                    </span>
+                    <div class="min-w-0">
+                        <div id="activeBadge" class="text-xs sm:text-sm font-bold tracking-wide truncate">DI CIBANTEN</div>
+                        <div id="themeLabel" class="text-[10px] opacity-70 truncate">Tema: Deep Ocean</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <a id="externalLinkBtn" href="#" target="_blank" title="Buka di Tab Baru"
+                   class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]" style="color: var(--accent)"></i>
+                    <span class="hidden sm:inline">Tab Baru</span>
+                </a>
+                <button onclick="toggleFullScreen()" title="Layar Penuh"
+                        class="px-2.5 py-1.5 rounded-xl bg-sky-500/80 hover:bg-sky-500 text-white border border-white/20 text-xs font-medium flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-expand text-[11px]"></i>
+                    <span class="hidden sm:inline">Fullscreen</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Viewer Container -->
+        <main class="glass-panel rounded-2xl flex-1 relative overflow-hidden w-full h-full flex">
+            <!-- Loading Overlay -->
+            <div id="mapLoader" class="absolute inset-0 bg-slate-950/60 backdrop-blur-md flex flex-col items-center justify-center z-20 transition-opacity duration-300 opacity-0 pointer-events-none">
+                <i class="fa-solid fa-circle-notch fa-spin text-3xl mb-2" style="color: var(--accent)"></i>
+                <p id="loaderText" class="text-xs font-medium text-white">Memuat peta...</p>
+            </div>
+
+            <!-- Google MyMaps / Kuula / Momento360 Iframe -->
+            <iframe id="mapFrame" src="" class="w-full h-full border-0 relative z-0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+            <!-- Built-in 360 Viewer Studio -->
+            <div id="studio360View" class="hidden flex-1 flex flex-col md:flex-row h-full w-full relative z-10">
+                <aside class="w-full md:w-72 glass-panel border-y-0 border-l-0 flex flex-col max-h-[38vh] md:max-h-full md:h-full overflow-y-auto p-3 gap-3 text-xs shrink-0 order-2 md:order-1">
+                    <div>
+                        <div class="font-semibold text-[11px] uppercase tracking-wider mb-1.5 opacity-80">Upload Panorama 360°</div>
+                        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple class="hidden">
+                        <div onclick="document.getElementById('fileInput').click()" class="py-2.5 px-2 border border-dashed border-white/30 hover:border-sky-400 rounded-xl text-center cursor-pointer bg-white/5 hover:bg-white/10 transition">
+                            <i class="fa-solid fa-cloud-arrow-up text-base mb-1" style="color: var(--accent)"></i>
+                            <div class="text-[11px] font-medium">Pilih / Drag File JPG, PNG</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="font-semibold text-[11px] uppercase tracking-wider opacity-80">Galeri</span>
+                            <span id="presetCount" class="text-[10px] opacity-70">1 Item</span>
+                        </div>
+                        <div id="galleryGrid" class="grid grid-cols-2 gap-1.5"></div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-semibold text-[11px] uppercase tracking-wider opacity-80">Key Plan Map</span>
+                            <span id="mapCoords" class="text-[9px] font-mono opacity-70">-23.02, -67.75</span>
+                        </div>
+                        <div class="h-28 w-full rounded-xl overflow-hidden border border-white/15">
+                            <div id="keyPlanMap"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-2.5 space-y-1 text-[10px]">
+                        <div class="flex justify-between"><span class="opacity-70">Pitch:</span><span id="infoPitch" class="font-mono font-semibold">0.00°</span></div>
+                        <div class="flex justify-between"><span class="opacity-70">Yaw:</span><span id="infoYaw" class="font-mono font-semibold">0.00°</span></div>
+                        <div class="flex justify-between"><span class="opacity-70">FOV:</span><span id="infoFov" class="font-mono font-semibold">100.00°</span></div>
+                    </div>
+                </aside>
+
+                <div class="flex-1 relative min-h-[45vh] md:min-h-0 bg-black order-1 md:order-2">
+                    <div id="panorama" class="w-full h-full"></div>
+                    <div id="studioLoading" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center z-20 transition-opacity opacity-0 pointer-events-none">
+                        <div class="text-xs text-white flex items-center gap-2">
+                            <i class="fa-solid fa-circle-notch fa-spin text-sky-400"></i> Memuat 360°...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const THEMES = [
+            { id: 'ocean', label: 'Deep Ocean' },
+            { id: 'light', label: 'Soft Sky' },
+            { id: 'amoled', label: 'AMOLED Black' },
+            { id: 'emerald', label: 'Emerald Forest' },
+            { id: 'sunset', label: 'Sunset Amber' }
+        ];
+
+        const locations = [
+            { id: 1, name: "DI CIBANTEN", icon: "fa-location-dot", mid: "1-TpEmArjz2hn6S7NYkoR7kheP3_hZFs", editUrl: "https://www.google.com/maps/d/u/4/edit?mid=1-TpEmArjz2hn6S7NYkoR7kheP3_hZFs&usp=sharing" },
+            { id: 2, name: "DI CIWAKA BAWAH", icon: "fa-location-dot", mid: "1WllfuisO-Bczg1gGnpplO9fi-rNJu5w", editUrl: "https://www.google.com/maps/d/u/4/edit?mid=1WllfuisO-Bczg1gGnpplO9fi-rNJu5w&usp=sharing" },
+            { id: 3, name: "DI CIKALUMPANG", icon: "fa-location-dot", mid: "1UwBr4_itmCDq8-Sr2UXeZupPtsQoZOs", editUrl: "https://www.google.com/maps/d/u/4/edit?mid=1UwBr4_itmCDq8-Sr2UXeZupPtsQoZOs&usp=sharing" },
+            { id: 4, name: "DI CISAIT", icon: "fa-location-dot", mid: "1qukq1JugOVPw-OSywdR1_o0E9KgzPVM", editUrl: "https://www.google.com/maps/d/u/4/edit?mid=1qukq1JugOVPw-OSywdR1_o0E9KgzPVM&usp=sharing" },
+            { id: 5, name: "DI KALI KARAD", icon: "fa-location-dot", mid: "1ggYMlgFLSUkIBOmP23lt1NPdJirAeys", editUrl: "https://www.google.com/maps/d/u/4/edit?mid=1ggYMlgFLSUkIBOmP23lt1NPdJirAeys&usp=sharing" },
+            { id: 6, name: "360° TOUR", icon: "fa-vr-cardboard", is360Group: true }
+        ];
+
+        const sub360Locations = [
+            { id: "360-studio", name: "360 Viewer Studio", isStudio: true, badge: "360° VIEWER STUDIO", editUrl: "#" },
+            { id: "360-cisait", name: "DI Cisait (Kuula)", url: "https://kuula.co/share/collection/7dlvr?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1", badge: "KUULA 360° - CISAIT", editUrl: "https://kuula.co/share/collection/7dlvr" },
+            { id: "360-kk1", name: "Kali Karad 1", url: "https://momento360.com/e/u/dd9bdd525959454abb28061be968bdf4?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=0&pitch=0&field-of-view=75&size=medium&autoplay-annotations=true", badge: "MOMENTO360 - KALI KARAD 1", editUrl: "https://momento360.com/e/u/dd9bdd525959454abb28061be968bdf4" },
+            { id: "360-kk2", name: "Kali Karad 2", url: "https://momento360.com/e/u/67d36ff594204e099d292b47dc355c2a?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=0&pitch=0&field-of-view=75&size=medium&autoplay-annotations=true", badge: "MOMENTO360 - KALI KARAD 2", editUrl: "https://momento360.com/e/u/67d36ff594204e099d292b47dc355c2a" }
+        ];
+
+        let activeLocationId = parseInt(localStorage.getItem('mymap_last_loc')) || 1;
+        let activeSub360Id = "360-studio";
+        let pinned = localStorage.getItem('mymap_pinned') === 'true';
+        let hideTimer;
+
+        const sidebar = document.getElementById('oplahSidebar');
+        const mainNav = document.getElementById('mainNav');
+        const pill = document.getElementById('activePill');
+        const sub360Menu = document.getElementById('sub360Menu');
+        const sub360List = document.getElementById('sub360List');
+        const mapFrame = document.getElementById('mapFrame');
+        const studio360View = document.getElementById('studio360View');
+        const mapLoader = document.getElementById('mapLoader');
+        const activeBadge = document.getElementById('activeBadge');
+        const externalBtn = document.getElementById('externalLinkBtn');
+
+        // Theme Manager
+        let currentThemeIdx = Math.max(0, THEMES.findIndex(t => t.id === (localStorage.getItem('mymap_theme') || 'ocean')));
+        function applyTheme(idx) {
+            const theme = THEMES[idx];
+            document.documentElement.dataset.theme = theme.id;
+            document.getElementById('themeLabel').textContent = `Tema: ${theme.label}`;
+            localStorage.setItem('mymap_theme', theme.id);
+        }
+        document.getElementById('themeToggleBtn').onclick = () => {
+            currentThemeIdx = (currentThemeIdx + 1) % THEMES.length;
+            applyTheme(currentThemeIdx);
+        };
+
+        // Sidebar Auto-hide & Pill positioning
+        function movePill() {
+            const activeBtn = mainNav.querySelector('button.nav-item.on');
+            if (activeBtn) {
+                pill.style.transform = `translateY(${activeBtn.offsetTop}px)`;
+            }
+        }
+        function setMini(v) {
+            clearTimeout(hideTimer);
+            if (window.innerWidth <= 768) return;
+            sidebar.classList.toggle('mini', v);
+            setTimeout(movePill, 80);
+            setTimeout(movePill, 420);
+        }
+        function scheduleHide(ms = 900) {
+            clearTimeout(hideTimer);
+            if (!pinned && window.innerWidth > 768) {
+                hideTimer = setTimeout(() => setMini(true), ms);
+            }
+        }
+        sidebar.onpointerenter = e => { if (e.pointerType === 'mouse') setMini(false); };
+        sidebar.onpointerleave = e => { if (e.pointerType === 'mouse') scheduleHide(600); };
+        document.getElementById('collapseBtn').onclick = () => {
+            if (window.innerWidth <= 768) toggleMobileSidebar(false);
+            else { pinned = false; localStorage.setItem('mymap_pinned', 'false'); updatePinText(); setMini(true); }
+        };
+        document.getElementById('pinBtn').onclick = () => {
+            pinned = !pinned;
+            localStorage.setItem('mymap_pinned', String(pinned));
+            updatePinText();
+            if (pinned) setMini(false);
+        };
+        document.getElementById('reloadBtn').onclick = () => location.reload();
+        function updatePinText() {
+            document.getElementById('pinStatus').textContent = pinned ? 'Sidebar terkunci' : 'Auto-hide aktif';
+        }
+        function toggleMobileSidebar(open) {
+            sidebar.classList.toggle('mobile-open', open);
+            document.getElementById('mobileBackdrop').classList.toggle('hidden', !open);
+        }
+
+        // Render Main Navigation
+        function renderMainNav() {
+            mainNav.querySelectorAll('button.nav-item').forEach(b => b.remove());
+            locations.forEach(loc => {
+                const btn = document.createElement('button');
+                btn.className = `nav-item ${loc.id === activeLocationId ? 'on' : ''}`;
+                btn.title = loc.name;
+                btn.innerHTML = `<i class="fa-solid ${loc.icon}"></i><span class="txt">${loc.name}</span>`;
+                btn.onclick = () => selectMainLocation(loc.id);
+                mainNav.appendChild(btn);
+            });
+            setTimeout(movePill, 50);
+        }
+
+        function renderSub360() {
+            sub360List.innerHTML = '';
+            sub360Locations.forEach(sub => {
+                const b = document.createElement('button');
+                const isAct = sub.id === activeSub360Id;
+                b.className = `text-left text-[11px] px-2.5 py-1.5 rounded-xl transition ${isAct ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-white/10 hover:bg-white/20 text-white'}`;
+                b.textContent = sub.name;
+                b.onclick = () => selectSub360(sub.id);
+                sub360List.appendChild(b);
+            });
+        }
+
+        function selectMainLocation(id) {
+            activeLocationId = id;
+            localStorage.setItem('mymap_last_loc', id);
+            renderMainNav();
+            const loc = locations.find(l => l.id === id);
+            if (!loc) return;
+
+            if (loc.is360Group) {
+                sub360Menu.classList.remove('hidden');
+                renderSub360();
+                selectSub360(activeSub360Id);
+            } else {
+                sub360Menu.classList.add('hidden');
+                studio360View.classList.add('hidden');
+                mapFrame.classList.remove('hidden');
+                loadIframe(`https://www.google.com/maps/d/embed?mid=${loc.mid}&ehbc=2E312F`, loc.name, loc.editUrl);
+                if (window.innerWidth <= 768) toggleMobileSidebar(false);
+            }
+        }
+
+        function selectSub360(subId) {
+            activeSub360Id = subId;
+            renderSub360();
+            const sub = sub360Locations.find(s => s.id === subId);
+            if (!sub) return;
+            activeBadge.textContent = sub.badge;
+            externalBtn.href = sub.editUrl;
+            if (sub.isStudio) {
+                mapFrame.classList.add('hidden');
+                studio360View.classList.remove('hidden');
+                setTimeout(() => { if (keyMap) keyMap.invalidateSize(); }, 250);
+            } else {
+                studio360View.classList.add('hidden');
+                mapFrame.classList.remove('hidden');
+                loadIframe(sub.url, sub.badge, sub.editUrl);
+            }
+            if (window.innerWidth <= 768) toggleMobileSidebar(false);
+        }
+
+        function loadIframe(url, badgeText, extUrl) {
+            document.getElementById('loaderText').textContent = `Memuat ${badgeText}...`;
+            mapLoader.classList.remove('opacity-0', 'pointer-events-none');
+            activeBadge.textContent = badgeText;
+            externalBtn.href = extUrl;
+            mapFrame.src = url;
+            mapFrame.onload = () => setTimeout(() => mapLoader.classList.add('opacity-0', 'pointer-events-none'), 300);
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+            else document.exitFullscreen();
+        }
+
+        // 360 Studio Engine
+        let PRESETS = [{
+            id: 'alma', title: 'Alma Observatory', url: 'https://pannellum.org/images/alma.jpg',
+            pitch: -3, yaw: 117, hfov: 100, lat: -23.0229, lng: -67.7550
+        }];
+        let activePreset = PRESETS[0], viewer = null, keyMap = null, mapMarker = null;
+
+        function initKeyPlan() {
+            const el = document.getElementById('keyPlanMap');
+            if (!el) return;
+            keyMap = L.map('keyPlanMap', { zoomControl: false, attributionControl: false }).setView([activePreset.lat, activePreset.lng], 12);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(keyMap);
+            const icon = L.divIcon({
+                className: 'custom-pin',
+                html: `<div style="position:relative;width:16px;height:16px;display:flex;align-items:center;justify-content:center;"><div id="radarCone" class="radar-cone"></div><div style="width:10px;height:10px;background:#38bdf8;border:2px solid #fff;border-radius:50%;z-index:2;"></div></div>`,
+                iconSize: [16,16], iconAnchor: [8,8]
+            });
+            mapMarker = L.marker([activePreset.lat, activePreset.lng], { icon }).addTo(keyMap);
+        }
+
+        function loadPano(cfg) {
+            if (viewer) try { viewer.destroy(); } catch(e) {}
+            viewer = pannellum.viewer('panorama', {
+                type: 'equirectangular', panorama: cfg.url, autoLoad: true, showControls: false,
+                pitch: cfg.pitch || 0, yaw: cfg.yaw || 0, hfov: cfg.hfov || 100
+            });
+            if (keyMap && mapMarker) {
+                mapMarker.setLatLng([cfg.lat, cfg.lng]);
+                keyMap.panTo([cfg.lat, cfg.lng]);
+                document.getElementById('mapCoords').textContent = `${cfg.lat.toFixed(2)}, ${cfg.lng.toFixed(2)}`;
+            }
+            setInterval(() => {
+                if (!viewer) return;
+                try {
+                    const y = viewer.getYaw();
+                    document.getElementById('infoPitch').textContent = viewer.getPitch().toFixed(2) + '°';
+                    document.getElementById('infoYaw').textContent = y.toFixed(2) + '°';
+                    document.getElementById('infoFov').textContent = viewer.getHfov().toFixed(2) + '°';
+                    const rc = document.getElementById('radarCone');
+                    if (rc) rc.style.transform = `rotate(${y}deg)`;
+                } catch(e) {}
+            }, 150);
+        }
+
+        function renderGallery() {
+            const g = document.getElementById('galleryGrid');
+            document.getElementById('presetCount').textContent = `${PRESETS.length} Item`;
+            g.innerHTML = PRESETS.map(p => `
+                <button onclick="selectPreset('${p.id}')" class="p-1.5 rounded-lg border text-left transition ${p.id === activePreset.id ? 'border-sky-400 bg-sky-400/20' : 'border-white/10 bg-white/5 hover:bg-white/10'}">
+                    <div class="h-10 rounded overflow-hidden mb-1 bg-slate-900"><img src="${p.url}" class="w-full h-full object-cover"></div>
+                    <div class="text-[10px] font-medium truncate">${p.title}</div>
+                </button>
+            `).join('');
+        }
+        function selectPreset(id) {
+            const f = PRESETS.find(x => x.id === id);
+            if (f) { activePreset = f; renderGallery(); loadPano(f); }
+        }
+        document.getElementById('fileInput').addEventListener('change', e => {
+            Array.from(e.target.files).forEach((file, i) => {
+                if (!file.type.startsWith('image/')) return;
+                const url = URL.createObjectURL(file);
+                const np = { id: 'c-' + Date.now() + '-' + i, title: file.name.replace(/\.[^/.]+$/, ""), url, pitch: 0, yaw: 0, hfov: 100, lat: -6.12, lng: 106.15 };
+                PRESETS.unshift(np);
+                activePreset = np;
+                renderGallery();
+                loadPano(np);
+            });
+        });
+
+        window.onload = () => {
+            applyTheme(currentThemeIdx);
+            updatePinText();
+            renderMainNav();
+            initKeyPlan();
+            renderGallery();
+            loadPano(activePreset);
+            selectMainLocation(activeLocationId);
+            if (!pinned) scheduleHide(3500);
+        };
+    </script>
+</body>
+</html>
