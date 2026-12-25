@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full" data-theme="ocean">
+<html lang="id" class="h-full" data-theme="amoled">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Dashboard MyMap Paket 1 & 2 + 360 Studio</title>
+    <title>Dashboard MyMap Paket 1 & 2 + 360 Studio & DJI Mapper</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -266,7 +266,7 @@
         #oplahSidebar.mini { width: 68px; }
         #oplahSidebar.mini .col { right: 0; padding-inline: 12px; align-items: center; }
         #oplahSidebar.mini .rail { transform: translateX(70px); }
-        #oplahSidebar.mini .txt, #oplahSidebar.mini #sub360Menu { display: none !important; }
+        #oplahSidebar.mini .txt { display: none !important; }
         #oplahSidebar.mini nav button.nav-item {
             width: 42px;
             height: 42px;
@@ -343,12 +343,6 @@
                 <span id="activePill"></span>
                 <!-- Buttons rendered by JS -->
             </nav>
-
-            <!-- Sub-menu 360° inside Sidebar -->
-            <div id="sub360Menu" class="hidden mt-1 pl-2 flex flex-col gap-1 border-l-2 border-white/25 ml-4">
-                <span class="text-[10px] uppercase tracking-wider font-semibold text-amber-300 px-2 py-0.5">Opsi 360°</span>
-                <div id="sub360List" class="flex flex-col gap-1"></div>
-            </div>
         </div>
 
         <!-- White/Themed Right Rail -->
@@ -364,35 +358,47 @@
          ========================================== -->
     <div class="flex-1 flex flex-col min-w-0 h-full gap-2 relative z-10">
 
-        <!-- Compact Glass Header -->
-        <header class="glass-panel rounded-2xl px-3 py-2 flex items-center justify-between gap-2 shrink-0">
-            <div class="flex items-center gap-2 min-w-0">
-                <button onclick="toggleMobileSidebar(true)" class="md:hidden w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center border border-white/15 shrink-0">
-                    <i class="fa-solid fa-bars text-sm"></i>
-                </button>
+        <!-- Compact Glass Header (DENGAN SUB-OPSI 360° DI DALAMNYA) -->
+        <header class="glass-panel rounded-2xl overflow-hidden shrink-0 flex flex-col">
+            <div class="px-3 py-2 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                    <span class="relative flex h-2.5 w-2.5 shrink-0">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
-                    </span>
-                    <div class="min-w-0">
-                        <div id="activeBadge" class="text-xs sm:text-sm font-bold tracking-wide truncate">DI CIBANTEN</div>
-                        <div id="themeLabel" class="text-[10px] opacity-70 truncate">Tema: Deep Ocean</div>
+                    <button onclick="toggleMobileSidebar(true)" class="md:hidden w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center border border-white/15 shrink-0">
+                        <i class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="relative flex h-2.5 w-2.5 shrink-0">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                        </span>
+                        <div class="min-w-0">
+                            <div id="activeBadge" class="text-xs sm:text-sm font-bold tracking-wide truncate">KUULA 360° - CISAIT</div>
+                            <div id="themeLabel" class="text-[10px] opacity-70 truncate">Tema: AMOLED Black</div>
+                        </div>
                     </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <a id="externalLinkBtn" href="#" target="_blank" title="Buka di Tab Baru"
+                       class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]" style="color: var(--accent)"></i>
+                        <span class="hidden sm:inline">Tab Baru</span>
+                    </a>
+                    <button onclick="toggleFullScreen()" title="Layar Penuh"
+                            class="px-2.5 py-1.5 rounded-xl bg-sky-500/80 hover:bg-sky-500 text-white border border-white/20 text-xs font-medium flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-expand text-[11px]"></i>
+                        <span class="hidden sm:inline">Fullscreen</span>
+                    </button>
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
-                <a id="externalLinkBtn" href="#" target="_blank" title="Buka di Tab Baru"
-                   class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]" style="color: var(--accent)"></i>
-                    <span class="hidden sm:inline">Tab Baru</span>
-                </a>
-                <button onclick="toggleFullScreen()" title="Layar Penuh"
-                        class="px-2.5 py-1.5 rounded-xl bg-sky-500/80 hover:bg-sky-500 text-white border border-white/20 text-xs font-medium flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-expand text-[11px]"></i>
-                    <span class="hidden sm:inline">Fullscreen</span>
-                </button>
+            <!-- Header Sub-Bar untuk Modul 360° (Muncul Hanya Saat Modul 360° TOUR Aktif) -->
+            <div id="header360Bar" class="hidden px-3 py-1.5 border-t border-white/10 bg-white/[0.04] flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-vr-cardboard"></i> Opsi 360°:
+                </span>
+                <div id="header360List" class="flex items-center gap-1.5">
+                    <!-- Sub-tombol 360 dirender di sini -->
+                </div>
             </div>
         </header>
 
@@ -401,10 +407,10 @@
             <!-- Loading Overlay -->
             <div id="mapLoader" class="absolute inset-0 bg-slate-950/60 backdrop-blur-md flex flex-col items-center justify-center z-20 transition-opacity duration-300 opacity-0 pointer-events-none">
                 <i class="fa-solid fa-circle-notch fa-spin text-3xl mb-2" style="color: var(--accent)"></i>
-                <p id="loaderText" class="text-xs font-medium text-white">Memuat peta...</p>
+                <p id="loaderText" class="text-xs font-medium text-white">Memuat modul...</p>
             </div>
 
-            <!-- Google MyMaps / Kuula / Momento360 Iframe -->
+            <!-- Google MyMaps / Kuula / Momento360 / DJI Mapper Iframe -->
             <iframe id="mapFrame" src="" class="w-full h-full border-0 relative z-0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
             <!-- Built-in 360 Viewer Studio -->
@@ -471,34 +477,36 @@
             { id: 3, name: "DI CIKALUMPANG", icon: "fa-location-dot", mid: "1UwBr4_itmCDq8-Sr2UXeZupPtsQoZOs", editUrl: "https://www.google.com/maps/d/u/4/edit?mid=1UwBr4_itmCDq8-Sr2UXeZupPtsQoZOs&usp=sharing" },
             { id: 4, name: "DI CISAIT", icon: "fa-location-dot", mid: "1qukq1JugOVPw-OSywdR1_o0E9KgzPVM", editUrl: "https://www.google.com/maps/d/u/4/edit?mid=1qukq1JugOVPw-OSywdR1_o0E9KgzPVM&usp=sharing" },
             { id: 5, name: "DI KALI KARAD", icon: "fa-location-dot", mid: "1ggYMlgFLSUkIBOmP23lt1NPdJirAeys", editUrl: "https://www.google.com/maps/d/u/4/edit?mid=1ggYMlgFLSUkIBOmP23lt1NPdJirAeys&usp=sharing" },
-            { id: 6, name: "360° TOUR", icon: "fa-vr-cardboard", is360Group: true }
+            { id: 6, name: "360° TOUR", icon: "fa-vr-cardboard", is360Group: true },
+            { id: 7, name: "DJI Mapper", icon: "fa-satellite-dish", customUrl: "./aeroplan_id_perencana_jalur_terbang_fotogrametri.html", editUrl: "./aeroplan_id_perencana_jalur_terbang_fotogrametri.html" }
         ];
 
         const sub360Locations = [
-            { id: "360-studio", name: "360 Viewer Studio", isStudio: true, badge: "360° VIEWER STUDIO", editUrl: "#" },
-            { id: "360-cisait", name: "DI Cisait (Kuula)", url: "https://kuula.co/share/collection/7dlvr?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1", badge: "KUULA 360° - CISAIT", editUrl: "https://kuula.co/share/collection/7dlvr" },
-            { id: "360-kk1", name: "Kali Karad 1", url: "https://momento360.com/e/u/dd9bdd525959454abb28061be968bdf4?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=0&pitch=0&field-of-view=75&size=medium&autoplay-annotations=true", badge: "MOMENTO360 - KALI KARAD 1", editUrl: "https://momento360.com/e/u/dd9bdd525959454abb28061be968bdf4" },
-            { id: "360-kk2", name: "Kali Karad 2", url: "https://momento360.com/e/u/67d36ff594204e099d292b47dc355c2a?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=0&pitch=0&field-of-view=75&size=medium&autoplay-annotations=true", badge: "MOMENTO360 - KALI KARAD 2", editUrl: "https://momento360.com/e/u/67d36ff594204e099d292b47dc355c2a" }
+            { id: "360-studio", name: "360 Viewer Studio", icon: "fa-compass", isStudio: true, badge: "360° VIEWER STUDIO", editUrl: "#" },
+            { id: "360-cisait", name: "DI Cisait (Kuula)", icon: "fa-camera-retro", url: "https://kuula.co/share/collection/7dlvr?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1", badge: "KUULA 360° - CISAIT", editUrl: "https://kuula.co/share/collection/7dlvr" },
+            { id: "360-kk1", name: "Kali Karad 1", icon: "fa-camera-retro", url: "https://momento360.com/e/u/dd9bdd525959454abb28061be968bdf4?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=0&pitch=0&field-of-view=75&size=medium&autoplay-annotations=true", badge: "MOMENTO360 - KALI KARAD 1", editUrl: "https://momento360.com/e/u/dd9bdd525959454abb28061be968bdf4" },
+            { id: "360-kk2", name: "Kali Karad 2", icon: "fa-camera-retro", url: "https://momento360.com/e/u/67d36ff594204e099d292b47dc355c2a?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=0&pitch=0&field-of-view=75&size=medium&autoplay-annotations=true", badge: "MOMENTO360 - KALI KARAD 2", editUrl: "https://momento360.com/e/u/67d36ff594204e099d292b47dc355c2a" }
         ];
 
-        let activeLocationId = parseInt(localStorage.getItem('mymap_last_loc')) || 1;
-        let activeSub360Id = "360-studio";
+        // Selalu mulai di 360° TOUR -> DI Cisait (Kuula) dengan tema AMOLED Black saat refresh
+        let activeLocationId = 6;
+        let activeSub360Id = "360-cisait";
         let pinned = localStorage.getItem('mymap_pinned') === 'true';
         let hideTimer;
 
         const sidebar = document.getElementById('oplahSidebar');
         const mainNav = document.getElementById('mainNav');
         const pill = document.getElementById('activePill');
-        const sub360Menu = document.getElementById('sub360Menu');
-        const sub360List = document.getElementById('sub360List');
+        const header360Bar = document.getElementById('header360Bar');
+        const header360List = document.getElementById('header360List');
         const mapFrame = document.getElementById('mapFrame');
         const studio360View = document.getElementById('studio360View');
         const mapLoader = document.getElementById('mapLoader');
         const activeBadge = document.getElementById('activeBadge');
         const externalBtn = document.getElementById('externalLinkBtn');
 
-        // Theme Manager
-        let currentThemeIdx = Math.max(0, THEMES.findIndex(t => t.id === (localStorage.getItem('mymap_theme') || 'ocean')));
+        // Theme Manager (default AMOLED Black saat refresh)
+        let currentThemeIdx = Math.max(0, THEMES.findIndex(t => t.id === 'amoled'));
         function applyTheme(idx) {
             const theme = THEMES[idx];
             document.documentElement.dataset.theme = theme.id;
@@ -565,15 +573,20 @@
             setTimeout(movePill, 50);
         }
 
-        function renderSub360() {
-            sub360List.innerHTML = '';
+        // Render Sub-menu 360° di HEADER
+        function renderHeader360() {
+            header360List.innerHTML = '';
             sub360Locations.forEach(sub => {
                 const b = document.createElement('button');
                 const isAct = sub.id === activeSub360Id;
-                b.className = `text-left text-[11px] px-2.5 py-1.5 rounded-xl transition ${isAct ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-white/10 hover:bg-white/20 text-white'}`;
-                b.textContent = sub.name;
+                b.className = `px-3 py-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
+                    isAct
+                        ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/25 font-bold'
+                        : 'bg-white/10 hover:bg-white/20 text-white border border-white/10'
+                }`;
+                b.innerHTML = `<i class="fa-solid ${sub.icon} ${isAct ? 'text-slate-950' : 'text-amber-300'}"></i> ${sub.name}`;
                 b.onclick = () => selectSub360(sub.id);
-                sub360List.appendChild(b);
+                header360List.appendChild(b);
             });
         }
 
@@ -585,21 +598,24 @@
             if (!loc) return;
 
             if (loc.is360Group) {
-                sub360Menu.classList.remove('hidden');
-                renderSub360();
+                header360Bar.classList.remove('hidden');
+                renderHeader360();
                 selectSub360(activeSub360Id);
             } else {
-                sub360Menu.classList.add('hidden');
+                header360Bar.classList.add('hidden');
                 studio360View.classList.add('hidden');
                 mapFrame.classList.remove('hidden');
-                loadIframe(`https://www.google.com/maps/d/embed?mid=${loc.mid}&ehbc=2E312F`, loc.name, loc.editUrl);
+                const targetUrl = loc.customUrl
+                    ? loc.customUrl
+                    : `https://www.google.com/maps/d/embed?mid=${loc.mid}&ehbc=2E312F`;
+                loadIframe(targetUrl, loc.name, loc.editUrl);
                 if (window.innerWidth <= 768) toggleMobileSidebar(false);
             }
         }
 
         function selectSub360(subId) {
             activeSub360Id = subId;
-            renderSub360();
+            renderHeader360();
             const sub = sub360Locations.find(s => s.id === subId);
             if (!sub) return;
             activeBadge.textContent = sub.badge;
